@@ -1,4 +1,4 @@
-from src.constants import CalcError, TOKEN_RE_EXT, Token
+from src.constants import CalcError, TOKEN_RE_EXT, Token, ERROR_INVALID_EXPRESSION, ERROR_NOT_OP, ERROR_NOT_NUM
 from src.funk_correct_set import correctness_set_op
 
 
@@ -15,7 +15,7 @@ def tokenize(src: str):
         m = TOKEN_RE_EXT.match(src, pos)
         if not m:
             # Покажем "хвост" строки, на котором застряли
-            raise CalcError(f"Некорректный ввод около: '{src[pos:]}'")
+            raise CalcError(ERROR_INVALID_EXPRESSION.format(src[pos:]))
 
         t = m.group(1)
         pos = m.end()
@@ -38,14 +38,14 @@ def tokenize(src: str):
             '''
 
             if len(out)!= 0 and out[-1][0] == 'NUM' and t[0].isdigit():
-                raise CalcError('ERROR: два числа подряд без математической операции')
+                raise CalcError(ERROR_NOT_OP)
 
             out.append(("NUM", float(t)))
 
         else:
             if len(out) == 0:
                 if t != '(':
-                    raise CalcError('ERROR')
+                    raise CalcError(ERROR_NOT_NUM)
                 out.append(("OP", t))
 
             elif out[-1][0] != 'NUM' and isinstance(out[-1][1], str):

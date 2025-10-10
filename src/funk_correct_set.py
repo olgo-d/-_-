@@ -1,4 +1,4 @@
-from src.constants import priority_op, CalcError
+from src.constants import priority_op, CalcError, ERROR_OPIRATION
 
 
 def correctness_set_op(op1: str, op2: str):
@@ -10,9 +10,9 @@ def correctness_set_op(op1: str, op2: str):
     """
 
     if priority_op[op1] >= 2 and priority_op[op2] >= 2:
-        raise CalcError('ERROR: неверно расставлены операции')
+        raise CalcError(ERROR_OPIRATION.format(op2))
 
     if (priority_op[op2] == 1) and (priority_op[op1] > 2):
-        raise CalcError('ERROR: неверно расставлены операции')
+        raise CalcError(ERROR_OPIRATION.format(op2))
 
     return 1

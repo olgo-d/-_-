@@ -1,4 +1,4 @@
-from src.constants import priority_op, CalcError, Token
+from src.constants import priority_op, CalcError, Token, ERROR_INVALID_INPUT, ERROR_BRACKETS, ERROR_ZERO_NEGATIVE_POWER, ERROR_INT_DIVISION_BY_ZERO, ERROR_NOT_INT_DIV, ERROR_NOT_INT_OST_DIV, ERROR_ZERO_OST_DIV, ERROR_DIVISION_BY_ZERO, ERROR_BRACKETS_OPEN
 from src.tok import tokenize
 import re
 
@@ -13,16 +13,13 @@ def correctness_expr(expr: str):
     """
 
     if re.search(r'[^0-9*/\-+%(). ]', expr) is not None:
-        raise CalcError('ERROR: введен запрещенный символ', re.finditer(r'[^0-9*/\-+%(). ]', expr))
+        raise CalcError(ERROR_INVALID_INPUT)
 
     if re.search(r'\([+\-*%/]?\)', expr) is not None:
-        raise CalcError('ERROR: введено некорректное выражение в скобках')
+        raise CalcError(ERROR_BRACKETS)
 
     if re.search(r'\(.\d[+\-*%/]+\)', expr) is not None:
-        raise CalcError('ERROR: введено некорректное выражение в скобках')
-
-    if expr == ' ':
-        raise CalcError('ERROR: пустой ввод')
+        raise CalcError(ERROR_BRACKETS)
 
     return 1
 
@@ -39,31 +36,31 @@ def execution_op (num_1: float, num_2: float, op: str) -> float:
 
         case '**':
             if num_2 < 0 and num_1 == 0:
-                raise CalcError('ERROR: возведение 0 в отрицательную степень')
+                raise CalcError(ERROR_ZERO_NEGATIVE_POWER)
 
             return (num_1) ** num_2
 
         case '//':
             if num_2 == 0:
-                raise CalcError('ERROR: целочисленное деление на ноль')
+                raise CalcError(ERROR_INT_DIVISION_BY_ZERO)
 
             if num_1.is_integer() and num_2.is_integer():
                 return (num_1) // num_2
 
-            raise CalcError('ERROR: нецелые значения при целочисленном делении')
+            raise CalcError(ERROR_NOT_INT_DIV)
 
         case '/':
             if num_2 == 0:
-                raise CalcError('ERROR: деление на ноль')
+                raise CalcError(ERROR_DIVISION_BY_ZERO)
             return (num_1) / (num_2)
 
         case '%':
             if num_2 == 0:
-                raise CalcError('ERROR: остаток от деления на ноль')
+                raise CalcError(ERROR_ZERO_OST_DIV)
             if num_1.is_integer() and num_2.is_integer():
                 return (num_1) % num_2
 
-            raise CalcError('ERROR: нецелые значения при вычислении остатка от деления')
+            raise CalcError(ERROR_NOT_INT_OST_DIV)
 
         case '*':
             return (num_1) * (num_2)
@@ -111,7 +108,7 @@ def forming_str_rpn(expr: str):
                     term = stack_op.pop()
                     term_form, term_el = term
                 if len(stack_op) == 0 and term_el != '(':
-                    raise CalcError('незакрытая скобка')
+                    raise CalcError(ERROR_BRACKETS_OPEN)
             elif isinstance(stack_op[-1][1], str) and priority_op[stack_op[-1][1]] > priority_op[val_el]:
                 """
                 если приоритет новой операции ниже предидущей,
@@ -126,7 +123,7 @@ def forming_str_rpn(expr: str):
                 stack_op.append(val)
     # проверяем все ли скобки закрыты
     if (None, '(') in stack_op:
-        raise CalcError('незакрытая скобка')
+        raise CalcError(ERROR_BRACKETS_OPEN)
     for op in stack_op:
         st_rpn.append(op)
     return st_rpn
