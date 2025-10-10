@@ -7,7 +7,7 @@ class CalcError(Exception):
 priority_op = {'**': 4, '*': 3, '//': 3, '/': 3, '%': 3, '+': 2, '-': 2, '(': 1, ')': 1}
 
 
-Token = tuple[str, float | None]  # ("NUM", 12.5) или ("+", None) и т.д.
+Token = tuple[str, float | str]  # ("NUM", 12.5) или ("OP", '+') и т.д.
 
 TOKEN_RE_EXT = re.compile(r"""
     \s*
