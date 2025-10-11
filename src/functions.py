@@ -23,7 +23,6 @@ def correctness_expr(expr: str) -> bool | CalcError:
 
     return True
 
-print(re.findall(r'.\d\s?[+\-*%/]\s?\)', "(3 +)"))
 
 def execution_op (num_1: float, num_2: float, op: str) -> float:
     """
