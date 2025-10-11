@@ -18,11 +18,12 @@ def correctness_expr(expr: str):
     if re.search(r'\([+\-*%/]?\)', expr) is not None:
         raise CalcError(ERROR_BRACKETS)
 
-    if re.search(r'\(.\d[+\-*%/]+\)', expr) is not None:
+    if re.search(r'.\d\s?[+\-*%/]\s?\)', expr) is not None:
         raise CalcError(ERROR_BRACKETS)
 
     return 1
 
+print(re.findall(r'.\d\s?[+\-*%/]\s?\)', "(3 +)"))
 
 def execution_op (num_1: float, num_2: float, op: str) -> float:
     """
