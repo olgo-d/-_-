@@ -102,6 +102,10 @@
 
 ### tests/py_test.py
 py_tests - проверяет функцию `tokenize()`
+calcul_expr_test.py - проверяет функцию `calcul_expr()`
+forming_str_rpn_test.py - проверяет функцию `forming_str_rpn()`
+execution_op_test.py - проверяет функцию `execution_op()`
+correctness_expr_test.py - проверяет функцию `correctness_expr()`
 
 ## Особенности реализации
 
