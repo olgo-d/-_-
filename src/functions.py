@@ -3,7 +3,7 @@ from src.tok import tokenize
 import re
 
 
-def correctness_expr(expr: str):
+def correctness_expr(expr: str) -> bool | CalcError:
     """
     проверяет правильность записи выражения при его вводе
     :param expr: Строка, содержащие исходное выражение
@@ -21,7 +21,7 @@ def correctness_expr(expr: str):
     if re.search(r'.\d\s?[+\-*%/]\s?\)', expr) is not None:
         raise CalcError(ERROR_BRACKETS)
 
-    return 1
+    return True
 
 print(re.findall(r'.\d\s?[+\-*%/]\s?\)', "(3 +)"))
 
@@ -75,7 +75,7 @@ def execution_op (num_1: float, num_2: float, op: str) -> float:
     return 0
 
 
-def forming_str_rpn(expr: str):
+def forming_str_rpn(expr: str) -> list[Token]:
     """
     формирования массива в RPN для дальнейших вычислений (функции calcul_expr)
     :param expr: Строка, исходное выражение
@@ -130,7 +130,7 @@ def forming_str_rpn(expr: str):
     return st_rpn
 
 
-def calcul_expr(st_rpn: list):
+def calcul_expr(st_rpn: list) -> float:
     """
     вычисление выражения
     :param st_rpn: Список, содержащий выражение в постфиксной записи, которое вычисляется
