@@ -112,23 +112,28 @@ def forming_str_rpn(expr: str) -> list[Token]:
                     term_form, term_el = term
                 if len(stack_op) == 0 and term_el != '(':
                     raise CalcError(ERROR_BRACKETS_OPEN)
-            elif isinstance(stack_op[-1][1], str) and priority_op[stack_op[-1][1]] > priority_op[val_el]:
-                """
-                если приоритет новой операции ниже предидущей,
-                то предидущую операцию переносим в st_rpn,
-                а новую кладем в stack_op
-                если нет, то складываем новую операцию в stack_op
-                """
-                st_rpn.append(stack_op.pop())
-                stack_op.append(val)
+            elif isinstance(stack_op[-1][1], str) and priority_op[stack_op[-1][1]] >= priority_op[val_el]:
+                # чтобы операция '**' оставалась Право-ассоциативной
+                if stack_op[-1][1] == val_el == '**':
+                    stack_op.append(val)
+                else:
+                    """
+                    если приоритет новой операции ниже или равен предидущей,
+                    то предидущую операцию переносим в st_rpn, до тех пор,
+                    пока новая операция не станет наибольшей или стек stack_op не опустеет
+                    после новую кладем в stack_op
+                    """
+                    while len(stack_op) > 0 and priority_op[stack_op[-1][1]] >= priority_op[val_el]:
+                        st_rpn.append(stack_op.pop())
+                    stack_op.append(val)
             else:
-
+                # если новая операция наибольшая, то просто кладем в стек
                 stack_op.append(val)
     # проверяем все ли скобки закрыты
-    if (None, '(') in stack_op:
+    if ('OP', '(') in stack_op:
         raise CalcError(ERROR_BRACKETS_OPEN)
-    for op in stack_op:
-        st_rpn.append(op)
+    for _ in range(len(stack_op)):
+        st_rpn.append(stack_op.pop())
     return st_rpn
 
 

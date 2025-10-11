@@ -1,5 +1,5 @@
 from src.constants import CalcError, TOKEN_RE_EXT, Token, \
-    ERROR_INVALID_EXPRESSION, ERROR_NOT_OP, ERROR_NOT_NUM
+    ERROR_INVALID_EXPRESSION, ERROR_NOT_OP, ERROR_NOT_NUM, ERROR_END
 from src.funk_correct_set import correctness_set_op
 
 
@@ -56,5 +56,8 @@ def tokenize(src: str):
                     out.append(("OP", t))
             else:
                 out.append(("OP", t))
+
+    if out[-1][0] == 'OP' and out[-1][1] != ')':
+        raise CalcError(ERROR_END)
 
     return out

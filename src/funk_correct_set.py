@@ -1,4 +1,4 @@
-from src.constants import priority_op, CalcError, ERROR_OPIRATION
+from src.constants import priority_op, CalcError, ERROR_OPERATION, ERROR_OPERATION_1
 
 
 def correctness_set_op(op1: str, op2: str):
@@ -10,9 +10,9 @@ def correctness_set_op(op1: str, op2: str):
     """
 
     if priority_op[op1] >= 2 and priority_op[op2] >= 2:
-        raise CalcError(ERROR_OPIRATION.format(op2))
+        raise CalcError(ERROR_OPERATION_1.format(op2+op1))
 
-    if (priority_op[op2] == 1) and (priority_op[op1] > 2):
-        raise CalcError(ERROR_OPIRATION.format(op2))
+    if op2 == '(' and (priority_op[op1] > 2):
+        raise CalcError(ERROR_OPERATION.format(op1))
 
     return 1
