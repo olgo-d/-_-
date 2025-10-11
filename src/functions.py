@@ -1,4 +1,7 @@
-from src.constants import priority_op, CalcError, Token, ERROR_INVALID_INPUT, ERROR_BRACKETS, ERROR_ZERO_NEGATIVE_POWER, ERROR_INT_DIVISION_BY_ZERO, ERROR_NOT_INT_DIV, ERROR_NOT_INT_OST_DIV, ERROR_ZERO_OST_DIV, ERROR_DIVISION_BY_ZERO, ERROR_BRACKETS_OPEN
+from src.constants import priority_op, CalcError, Token, \
+    ERROR_INVALID_INPUT, ERROR_BRACKETS, ERROR_ZERO_NEGATIVE_POWER, ERROR_INT_DIVISION_BY_ZERO, \
+    ERROR_NOT_INT_DIV, ERROR_NOT_INT_OST_DIV, ERROR_ZERO_OST_DIV, ERROR_DIVISION_BY_ZERO, \
+    ERROR_BRACKETS_OPEN
 from src.tok import tokenize
 import re
 
@@ -12,7 +15,7 @@ def correctness_expr(expr: str) -> bool | CalcError:
     :return: 1 или ошибку
     """
 
-    if re.search(r'[^0-9*/\-+%(). ]', expr) is not None:
+    if re.search(r'[^0-9*/\-+%().\s]', expr) is not None:
         raise CalcError(ERROR_INVALID_INPUT)
 
     if re.search(r'\([+\-*%/]?\)', expr) is not None:

@@ -1,4 +1,5 @@
-from src.constants import CalcError, TOKEN_RE_EXT, Token, ERROR_INVALID_EXPRESSION, ERROR_NOT_OP, ERROR_NOT_NUM
+from src.constants import CalcError, TOKEN_RE_EXT, Token, \
+    ERROR_INVALID_EXPRESSION, ERROR_NOT_OP, ERROR_NOT_NUM
 from src.funk_correct_set import correctness_set_op
 
 
@@ -43,6 +44,7 @@ def tokenize(src: str):
             out.append(("NUM", float(t)))
 
         else:
+            # проверка того что выражение начинается с числа или скобки
             if len(out) == 0:
                 if t != '(':
                     raise CalcError(ERROR_NOT_NUM)
